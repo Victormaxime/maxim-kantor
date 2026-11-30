@@ -741,8 +741,8 @@ footer a:hover { color: var(--fg); }
   .paintings-grid--expanded {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .paintings-grid--larger-left {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  .paintings-grid .gallery-item--separated {
+    margin-inline-start: clamp(16px, 4vw, 56px);
   }
   .paintings-grid--larger-right {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -764,6 +764,12 @@ footer a:hover { color: var(--fg); }
   .paintings-grid--expanded .gallery-img-wrap img {
     max-height: max(520px, 80vh);
   }
+}
+.paintings-group-heading {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem clamp(12px, 4vw, 56px) 0;
+  font: 400 clamp(1.35rem, 3vw, 2rem) var(--serif);
 }
 .paintings-grid .gallery-caption-year {
   display: block; font-size: 0.62rem; color: var(--fg-muted); margin-top: 2px;

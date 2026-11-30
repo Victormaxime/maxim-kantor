@@ -430,8 +430,9 @@ document.addEventListener('DOMContentLoaded', () => {
           if (e.target.closest('.detail-badge')) return;
           var panel = item.closest('.tab-panel');
           if (panel && !panel.classList.contains('active')) return;
-          // Populate global lbItems from this grid (only items whose panel/sub-panel is visible).
-          lbItems = items.filter(function(i) {
+          // Cards can move between the year grids and curated paintings groups.
+          var currentGrid = item.closest('.paintings-grid, .gallery-grid, .contact-grid');
+          lbItems = Array.from(currentGrid.querySelectorAll('.gallery-item:not(.detail-panel-row)')).filter(function(i) {
             return i.offsetParent !== null && window.getComputedStyle(i).display !== 'none';
           });
           var idx = lbItems.indexOf(item);
