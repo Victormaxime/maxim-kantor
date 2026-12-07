@@ -6,8 +6,8 @@
   --bg: #0a0a0a;
   --fg: #f5f4f0;
   --red: #ef6c67;
-  --fg-dim: rgba(245,244,240,0.7);
-  --fg-muted: rgba(245,244,240,0.45);
+  --fg-dim: #ef7777;
+  --fg-muted: #ef7777;
   --accent: rgba(245,244,240,0.12);
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Inter', system-ui, sans-serif;
@@ -118,7 +118,7 @@ nav {
 .scroll-hint {
   position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 8px;
-  color: rgba(245,244,240,0.3); font-size: 0.6rem; letter-spacing: 0.2em;
+  color: var(--fg-muted); font-size: 0.6rem; letter-spacing: 0.2em;
   text-transform: uppercase; z-index: 1;
   animation: fadeUpDown 2.8s ease-in-out infinite;
 }
@@ -500,7 +500,7 @@ footer a:hover { color: var(--fg); }
   transition: color 0.2s, border-color 0.2s; margin-top: auto;
   align-self: flex-start;
 }
-.lightbox-inquire:hover { color: var(--fg); border-bottom-color: rgba(245,244,240,0.6); }
+.lightbox-inquire:hover { color: var(--fg); border-bottom-color: var(--fg-muted); }
 
 .lightbox-nav-btn {
   position: absolute; top: 50%; transform: translateY(-50%);
@@ -650,7 +650,7 @@ footer a:hover { color: var(--fg); }
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(245,244,240,0.38);
+  color: var(--fg-muted);
   font-variant: small-caps;
 }
 
@@ -828,7 +828,7 @@ footer a:hover { color: var(--fg); }
 }
 .etching-note {
   font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
-  color: rgba(245,244,240,0.25);
+  color: var(--fg-muted);
 }
 
 /* ─── ARTIST BOOKS SERIES HEADER ──────────────────────────── */
@@ -1016,7 +1016,7 @@ body.home nav { display: none; }
   display: inline-flex; align-items: center; gap: 6px;
   position: fixed; bottom: 1.8rem; left: 1.8rem; z-index: 90;
   font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.1em;
-  text-transform: uppercase; color: rgba(255,255,255,0.55);
+  text-transform: uppercase; color: var(--fg-muted);
   text-decoration: none; background: rgba(20,20,20,0.7);
   padding: 0.5rem 0.8rem; border-radius: 3px;
   backdrop-filter: blur(4px); transition: color 0.2s, background 0.2s;
@@ -1028,7 +1028,7 @@ body.home nav { display: none; }
   content: "Details ↓";
   position: absolute; bottom: 8px; right: 10px;
   font-family: var(--sans); font-size: 0.58rem; letter-spacing: 0.1em;
-  text-transform: uppercase; color: rgba(245,244,240,0.6);
+  text-transform: uppercase; color: var(--fg-muted);
   background: rgba(0,0,0,0.55); padding: 3px 7px; border-radius: 2px;
   pointer-events: none;
 }
@@ -1239,7 +1239,7 @@ body.home nav { display: none; }
 }
 .gallery-caption-dims {
   font-size: 0.65rem;
-  color: #aaa;
+  color: var(--fg-muted);
   display: block;
   margin-top: 1px;
   letter-spacing: 0.02em;
@@ -1250,9 +1250,33 @@ body.home nav { display: none; }
   font-size: 0.7rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: var(--fg-muted);
   margin: 3rem 0 1.5rem;
   border-top: 1px solid rgba(255,255,255,0.1);
   padding-top: 2rem;
 }
 .atlas-section-title:first-child { border-top: none; margin-top: 0; }
+
+/* Accessible navigation and artwork visibility — December 2026 */
+img, .hero img, .lightbox-img, #lb-img { opacity: 1; }
+.gallery-item, .reveal { opacity: 1; transform: none; }
+@media (max-width: 768px) {
+  nav { z-index: 1000; }
+  .nav-links {
+    position: absolute; top: 100%; bottom: auto; height: auto;
+    max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px);
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap; align-items: stretch; justify-content: flex-start;
+    gap: 0; padding: 8px 20px 24px; box-shadow: 0 12px 24px rgba(0,0,0,.4);
+  }
+  .nav-links > li { flex: 0 0 auto; border-bottom: 1px solid var(--accent); }
+  .nav-links a, .nav-dropdown a {
+    display: flex; align-items: center; min-height: 44px; padding: 10px 0;
+    font-size: .85rem; letter-spacing: .05em; white-space: normal;
+    color: var(--fg-muted);
+  }
+  .nav-links > li > a { font-weight: 500; }
+  .nav-item-has-dropdown .nav-dropdown { display: block; padding: 0 0 0 14px; }
+  .nav-dropdown a { font-size: .78rem; }
+  .explore-cell { touch-action: manipulation; }
+}
