@@ -14,13 +14,14 @@ function initImages() {
 function initGalleryReveal() {
   const items = document.querySelectorAll('.gallery-item');
   if (!items.length) return;
+  if (!('IntersectionObserver' in window)) { items.forEach(item => item.classList.add('visible')); return; }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const el = entry.target;
         const idx = parseInt(el.dataset.revealIdx || '0', 10);
-        setTimeout(() => el.classList.add('visible'), idx * 60);
+        setTimeout(() => el.classList.add('visible'), Math.min(idx * 60, 300));
         observer.unobserve(el);
       }
     });
@@ -36,6 +37,7 @@ function initGalleryReveal() {
 function initScrollReveal() {
   const els = document.querySelectorAll('.reveal');
   if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('visible')); return; }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -51,7 +53,10 @@ function initScrollReveal() {
 
 // ── Mobile nav toggle ─────────────────────────────────────────────────────
 function toggleNav() {
-  document.getElementById('nav-links')?.classList.toggle('open');
+  const links = document.getElementById('nav-links');
+  if (!links) return;
+  const open = links.classList.toggle('open');
+  document.querySelector('.nav-toggle')?.setAttribute('aria-expanded', String(open));
 }
 
 function injectFeaturedSeriesNav() {
@@ -145,7 +150,11 @@ function initTabs() {
   // Auto-show the active tab (or first non-empty tab) on page load
   const activeBtn = document.querySelector('.filter-btn.active:not(.empty)') ||
                     document.querySelector('.filter-btn:not(.empty)');
-  if (activeBtn) activeBtn.click();
+  if (activeBtn) {
+    const initialY = window.scrollY;
+    activeBtn.click();
+    window.scrollTo({ top: initialY, behavior: 'instant' });
+  }
 }
 
 // ── Gallery filters (works.html legacy) ───────────────────────────────────
@@ -409,6 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       var trigger = item.querySelector('.nav-link-dropdown');
       if (trigger) {
         trigger.addEventListener('click', function(e) {
+          if (window.matchMedia('(max-width: 768px)').matches) return;
           e.preventDefault();
           var isOpen = item.classList.contains('open');
           // Close all
