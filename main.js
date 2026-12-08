@@ -14,13 +14,14 @@ function initImages() {
 function initGalleryReveal() {
   const items = document.querySelectorAll('.gallery-item');
   if (!items.length) return;
+  if (!('IntersectionObserver' in window)) { items.forEach(item => item.classList.add('visible')); return; }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const el = entry.target;
         const idx = parseInt(el.dataset.revealIdx || '0', 10);
-        setTimeout(() => el.classList.add('visible'), idx * 60);
+        setTimeout(() => el.classList.add('visible'), Math.min(idx * 60, 300));
         observer.unobserve(el);
       }
     });
@@ -36,6 +37,7 @@ function initGalleryReveal() {
 function initScrollReveal() {
   const els = document.querySelectorAll('.reveal');
   if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('visible')); return; }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -51,7 +53,10 @@ function initScrollReveal() {
 
 // ── Mobile nav toggle ─────────────────────────────────────────────────────
 function toggleNav() {
-  document.getElementById('nav-links')?.classList.toggle('open');
+  const links = document.getElementById('nav-links');
+  if (!links) return;
+  const open = links.classList.toggle('open');
+  document.querySelector('.nav-toggle')?.setAttribute('aria-expanded', String(open));
 }
 
 function injectFeaturedSeriesNav() {
@@ -145,7 +150,11 @@ function initTabs() {
   // Auto-show the active tab (or first non-empty tab) on page load
   const activeBtn = document.querySelector('.filter-btn.active:not(.empty)') ||
                     document.querySelector('.filter-btn:not(.empty)');
-  if (activeBtn) activeBtn.click();
+  if (activeBtn) {
+    const initialY = window.scrollY;
+    activeBtn.click();
+    window.scrollTo({ top: initialY, behavior: 'instant' });
+  }
 }
 
 // ── Gallery filters (works.html legacy) ───────────────────────────────────
@@ -210,8 +219,11 @@ function renderLightbox() {
   const title = item.dataset.title || '';
   const year = item.dataset.year || '';
   const month = item.dataset.month || '';
-  const medium = item.dataset.medium || '';
-  const dimensions = item.dataset.dimensions || '';
+  const medium = item.dataset.medium || item.dataset.technique || '';
+  const bibliography = item.dataset.bibliography;
+  const sourceUrl = item.dataset.sourceUrl;
+  const sourceLabel = item.dataset.sourceLabel;
+  const dimensions = item.dataset.dimensions || item.dataset.dims || '';
   const series = item.dataset.series || '';
   const edition = item.dataset.edition || '';
   const dateDisplay = month ? `${month} ${year}` : year;
@@ -232,13 +244,25 @@ function renderLightbox() {
   // Meta
   const lbMeta = document.getElementById('lb-meta');
   if (lbMeta) {
-    const rows = [];
-    if (dateDisplay) rows.push(`<li>${dateDisplay}</li>`);
-    if (medium) rows.push(`<li>${medium}</li>`);
-    if (dimensions) rows.push(`<li>${dimensions}</li>`);
-    if (series) rows.push(`<li>${series}</li>`);
-    if (edition) rows.push(`<li>${edition}</li>`);
-    lbMeta.innerHTML = rows.join('');
+    const details = [dateDisplay, medium, dimensions, series, edition];
+    if (bibliography) details.push(`Published in ${bibliography}`);
+    const rows = details.filter(Boolean).map(detail => {
+      const row = document.createElement('li');
+      row.textContent = detail;
+      return row;
+    });
+    if (sourceUrl && sourceLabel) {
+      const anchor = document.createElement('a');
+      anchor.className = 'link';
+      anchor.href = sourceUrl;
+      anchor.textContent = sourceLabel;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener';
+      const row = document.createElement('li');
+      row.append(anchor);
+      rows.push(row);
+    }
+    lbMeta.replaceChildren(...rows);
   }
 
   // Counter
@@ -394,6 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       var trigger = item.querySelector('.nav-link-dropdown');
       if (trigger) {
         trigger.addEventListener('click', function(e) {
+          if (window.matchMedia('(max-width: 768px)').matches) return;
           e.preventDefault();
           var isOpen = item.classList.contains('open');
           // Close all
@@ -430,8 +455,9 @@ document.addEventListener('DOMContentLoaded', () => {
           if (e.target.closest('.detail-badge')) return;
           var panel = item.closest('.tab-panel');
           if (panel && !panel.classList.contains('active')) return;
-          // Populate global lbItems from this grid (only items whose panel/sub-panel is visible).
-          lbItems = items.filter(function(i) {
+          // Cards can move between the year grids and curated paintings groups.
+          var currentGrid = item.closest('.paintings-grid, .gallery-grid, .contact-grid');
+          lbItems = Array.from(currentGrid.querySelectorAll('.gallery-item:not(.detail-panel-row)')).filter(function(i) {
             return i.offsetParent !== null && window.getComputedStyle(i).display !== 'none';
           });
           var idx = lbItems.indexOf(item);
@@ -459,9 +485,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!dims) return;
       var caption = item.querySelector('.gallery-caption');
       if (!caption) return;
-      // Remove existing dims span if re-rendering
-      var existing = caption.querySelector('.gallery-caption-dims');
-      if (existing) existing.remove();
+      if (caption.querySelector('.gallery-caption-dims')) return;
+      var existing = caption.querySelector('.gallery-caption-year')?.textContent || '';
+      var compact = function(value) { return value.toLowerCase().replace(/\s/g, '').replace(/×/g, 'x'); };
+      if (compact(existing).includes(compact(dims))) return;
       var span = document.createElement('span');
       span.className = 'gallery-caption-dims';
       span.textContent = dims;
