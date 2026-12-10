@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Writings — Maxim Kantor</title>
   <meta name="description" content="Books, essays and writings by Maxim Kantor.">
-  <link rel="stylesheet" href="style.css?v=1774031394">
+  <link rel="stylesheet" href="style.css?v=20261210b">
 </head>
 <body>
 
 <nav>
   <a href="index.html" class="nav-brand">Maxim Kantor</a>
-  <button class="nav-toggle" aria-label="Menu" onclick="toggleNav()">
+  <a class="nav-biography" href="biography.html">Biography</a>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Menu" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
       <ul class="nav-links" id="nav-links">
@@ -34,14 +35,8 @@
       </ul>
     </li>
     <li><a href="exhibitions.html">Exhibitions</a></li>
-    <li class="nav-item-has-dropdown">
-      <a href="biography.html" class="nav-link-dropdown">About <span class="nav-arrow">&#9660;</span></a>
-      <ul class="nav-dropdown">
-        <li><a href="biography.html">Biography</a></li>
-        <li><a href="writings.html">Writings</a></li>
-        <li><a href="atelier.html">Atelier</a></li>
-      </ul>
-    </li>
+    <li><a href="writings.html">Writings</a></li>
+    <li><a href="atelier.html">Atelier</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
 
@@ -255,7 +250,7 @@
         </li>
         <li>
           <span class="writings-year">2014</span>
-          <div class="writings-entry"><em>Robin Hood and Spiritual Buckles</em></div>
+          <div class="writings-entry"><em><a href="works-series.html#puppets">Robin Hood and Spiritual Buckles</a></em></div>
         </li>
       </ul>
     </div>

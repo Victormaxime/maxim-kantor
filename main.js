@@ -226,7 +226,7 @@ function renderLightbox() {
   const dimensions = item.dataset.dimensions || item.dataset.dims || '';
   const series = item.dataset.series || '';
   const edition = item.dataset.edition || '';
-  const dateDisplay = month ? `${month} ${year}` : year;
+  const dateDisplay = item.dataset.dateLabel || (month ? `${month} ${year}` : year);
 
   // Image
   const lbImg = document.getElementById('lb-img');

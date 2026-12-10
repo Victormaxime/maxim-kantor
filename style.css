@@ -1280,3 +1280,130 @@ img, .hero img, .lightbox-img, #lb-img { opacity: 1; }
   .nav-dropdown a { font-size: .78rem; }
   .explore-cell { touch-action: manipulation; }
 }
+
+/* Biography stays in the header when the mobile menu is closed. */
+.nav-biography {
+  margin: 0 auto 0 clamp(20px, 3vw, 48px);
+  padding: 5px 0;
+  color: var(--fg);
+  font: 500 .75rem/1.3 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--red);
+}
+.nav-biography:hover, .nav-biography[aria-current] { color: var(--red); }
+.hero-actions .hero-biography {
+  color: var(--fg);
+  border-color: var(--red);
+  background: rgba(10,10,10,.64);
+}
+.hero-actions .hero-biography:hover { background: #422325; }
+.hero-actions .hero-enter-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.artist-biography {
+  grid-template-areas: "portrait intro" "portrait text";
+  row-gap: 2rem;
+  margin: 0 auto;
+}
+.artist-biography .bio-portrait { grid-area: portrait; }
+.artist-biography .bio-text-block { grid-area: text; padding: 0; }
+.bio-intro { grid-area: intro; }
+.bio-kicker, .bio-cv {
+  color: var(--red);
+  font: 500 .76rem/1.5 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+.bio-cv { display: inline-block; margin-top: 16px; }
+.bio-cv:hover { color: var(--fg); }
+.bio-intro h1 {
+  margin: .45rem 0;
+  font: 400 clamp(2.4rem, 5vw, 4.3rem)/1.08 var(--serif);
+}
+.bio-profession { font: italic 400 clamp(1.2rem, 2vw, 1.65rem)/1.35 var(--serif); }
+.bio-roles {
+  margin-top: 1.8rem;
+  padding: 1.1rem 0;
+  border-block: 1px solid var(--accent);
+  list-style: none;
+  display: grid;
+  gap: .65rem;
+  font: 400 clamp(.95rem, 1.22vw, 1.1rem)/1.55 var(--sans);
+}
+.bio-roles strong { color: var(--fg-muted); font-weight: 500; }
+@media (max-width: 900px) {
+  .artist-biography { grid-template-areas: "intro" "portrait" "text"; }
+  .artist-biography .bio-portrait { width: min(100%, 280px); }
+}
+@media (max-width: 768px) {
+  .nav-biography { margin: -8px 14px -8px auto; padding: 12px 0; font-size: .68rem; }
+}
+@media (max-width: 480px) {
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-actions .hero-enter-btn { padding: 10px 12px; }
+  .hero-actions .hero-enter-btn:last-child { grid-column: 1 / -1; }
+  .bio-roles { margin-top: 1.25rem; }
+}
+@media (max-width: 360px) {
+  .nav-brand { font-size: .76rem; letter-spacing: .12em; }
+  .nav-biography { letter-spacing: .08em; }
+}
+@media (max-height: 500px) {
+  body.home .hero { height: auto; min-height: 100svh; }
+  .hero-content { padding-block: 22px; }
+  .hero-actions { margin-top: 16px; }
+}
+
+/* Selected paintings use the width of the canvas, without clipping tall works. */
+.paintings-grid .gallery-feature,
+.paintings-grid > .gallery-solo {
+  grid-column: 1 / -1;
+  width: 100%;
+  justify-self: center;
+}
+.paintings-grid .gallery-feature { max-width: 960px; }
+.paintings-grid > .gallery-solo { max-width: 620px; }
+.paintings-grid .gallery-feature .gallery-img-wrap img,
+.paintings-grid .gallery-pair .gallery-img-wrap img { max-height: none; }
+.paintings-grid .gallery-feature--wide { max-width: 1360px; }
+.paintings-grid .gallery-feature--portrait { max-width: 900px; }
+.paintings-grid .gallery-solo--cross { max-width: 500px; }
+.paintings-grid .gallery-solo--cross .gallery-img-wrap img { max-height: none; }
+.paintings-grid .gallery-caption { flex-wrap: wrap; gap: 4px 10px; }
+.paintings-grid .gallery-caption-title { white-space: normal; font-size: .95rem; line-height: 1.35; }
+.paintings-grid .gallery-caption-year { font-size: .76rem; max-width: 100%; line-height: 1.45; }
+.paintings-grid .gallery-item { min-width: 0; }
+.paintings-grid .gallery-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(8px, 2vw, 28px);
+  align-items: start;
+}
+.gallery-row .gallery-img-wrap { background: var(--bg); }
+.paintings-grid .gallery-row .gallery-img-wrap img {
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.gallery-row--arches .gallery-img-wrap { aspect-ratio: 400 / 467; }
+.gallery-row--trunks .gallery-img-wrap { aspect-ratio: 44 / 100; }
+.paintings-grid .gallery-row .gallery-caption { display: grid; justify-items: start; gap: 2px; }
+@media (min-width: 601px) {
+  #tab-1987 .paintings-grid { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 1420px; }
+  .paintings-grid .gallery-feature--wide {
+    --gallery-width: min(94vw, 1360px);
+    width: var(--gallery-width);
+    margin-inline: calc((100% - var(--gallery-width)) / 2);
+  }
+  /* Let this pair use the outer margins without changing the other 2002 rows. */
+  #tab-2002 .gallery-pair { width: calc(min(94vw, 1580px) / 2 - .75rem); }
+  #tab-2002 .gallery-pair:has(+ .gallery-pair) { grid-column: 1; justify-self: end; }
+  #tab-2002 .gallery-pair + .gallery-pair { justify-self: start; }
+}
+@media (max-width: 600px) {
+  .paintings-grid .gallery-solo--books { width: 80%; }
+  .paintings-grid .gallery-row .gallery-caption-title { font-size: .89rem; }
+  .paintings-grid .gallery-row .gallery-caption-year { font-size: .7rem; }
+  .paintings-grid .gallery-row .gallery-hover-title { display: none; }
+}

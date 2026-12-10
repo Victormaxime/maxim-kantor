@@ -4,13 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Biography — Maxim Kantor</title>
-  <link rel="stylesheet" href="style.css?v=1774031394">
+  <meta name="description" content="Maxim Kantor, painter, writer and art historian. Biography, academic affiliations, collections, exhibitions and CV.">
+  <link rel="stylesheet" href="style.css?v=20261210b">
 </head>
 <body>
 
 <nav>
   <a href="index.html" class="nav-brand">Maxim Kantor</a>
-  <button class="nav-toggle" aria-label="Menu" onclick="toggleNav()">
+  <a class="nav-biography" href="biography.html" aria-current="page">Biography</a>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Menu" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
       <ul class="nav-links" id="nav-links">
@@ -33,36 +35,38 @@
       </ul>
     </li>
     <li><a href="exhibitions.html">Exhibitions</a></li>
-    <li class="nav-item-has-dropdown">
-      <a href="biography.html" class="nav-link-dropdown">About <span class="nav-arrow">&#9660;</span></a>
-      <ul class="nav-dropdown">
-        <li><a href="biography.html">Biography</a></li>
-        <li><a href="writings.html">Writings</a></li>
-        <li><a href="atelier.html">Atelier</a></li>
-      </ul>
-    </li>
+    <li><a href="writings.html">Writings</a></li>
+    <li><a href="atelier.html">Atelier</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
 
 </nav>
 
-<div class="page-header">
-  <h1>Biography</h1>
-</div>
+<main class="bio-layout artist-biography">
+  <header class="bio-intro">
+    <p class="bio-kicker">Biography</p>
+    <h1>Maxim Kantor</h1>
+    <p class="bio-profession">Painter, writer and art historian</p>
+    <ul class="bio-roles" aria-label="Academic affiliations">
+      <li><strong>Honorary Fellow</strong> of Pembroke College, University of Oxford</li>
+      <li><strong>Member</strong> of the Russian Academy of Arts</li>
+      <li><strong>Artist in Residence</strong> at the Luxembourg School of Religion and Society (LSRS), Luxembourg</li>
+      <li><strong>Visiting Professor</strong> at the University of Notre Dame, Indiana</li>
+    </ul>
+  </header>
 
-<div class="bio-layout">
   <!-- Portrait -->
   <div class="bio-portrait">
     <div class="bio-portrait-img">
       <img src="images/portrait-maxim.jpg" alt="Maxim Kantor" style="width:100%;height:100%;object-fit:cover;display:block;">
     </div>
-    <p class="bio-portrait-caption">Maxim Kantor</p>
+    <a class="bio-cv" href="cv.html">Full CV and exhibitions</a>
   </div>
 
   <!-- Text -->
   <div class="bio-text-block">
     <p class="bio-text">
-      Born in Russia. Lives and works in Europe for more than twenty years. Holds German nationality. A painter, writer and intellectual, he works in the tradition of European figurative painting — expressionist, symbolist, metaphysical realist. His canvases engage the great themes of Western civilisation: war, faith, solitude, the fate of Europe.
+      Born in Russia, Maxim Kantor is a German citizen and has lived and worked in Europe for more than twenty years. His figurative paintings draw on expressionism, symbolism and metaphysical realism. War, faith, solitude and the fate of Europe recur throughout his work.
     </p>
     <p class="bio-text">
       His work is held in the permanent collections of the Tretyakov Gallery (Moscow), the British Museum (London), the Bochum Museum, the Sprengel Museum (Hannover), the Städel (Frankfurt), the South Australian Gallery and others. He has participated in the Venice Biennale — representing Russia at the 47th edition in 1997 with the solo exhibition <em>Criminal Chronicle</em> — and has exhibited at the Ashmolean Museum (Oxford), the Akademie der Künste (Berlin), and major institutions across Europe, the United States and Central Asia.
@@ -71,7 +75,7 @@
       Site-specific monumental works are installed at the Pontifical Academy of Sciences in Rome, the Federal Foreign Office (Berlin), Pembroke College (Oxford), the Chapel of Resurrection at the Luxembourg School of Religion and Society, Église Saint-Merry (Paris), and the Brussels Cathedral.
     </p>
     <p class="bio-text">
-      An Honorary Fellow of Pembroke College, Oxford, he has been a visiting professor at the University of Notre Dame (Indiana) and artist in residence at the Luxembourg School of Religion and Society. He is a member of the Russian Academy of Arts and holds an honorary degree in philosophy from the University of Turin. His scholarly symposiums — organised in partnership with Oxford, Cambridge, Bamberg and Luxembourg Universities — address the intersections of art, politics and European thought.
+      Kantor holds an honorary degree in philosophy from the University of Turin. His scholarly symposiums — organised in partnership with Oxford, Cambridge, Bamberg and Luxembourg Universities — address the intersections of art, politics and European thought.
     </p>
     <p class="bio-text">
       Alongside his painting, Kantor is the author of several novels including <em>Textbook of Drawing</em> (2006) and <em>Red Light</em> (2013, translated into French, German and other European languages), and essay collections on art history and political philosophy. As a printmaker in the tradition of the <em>livre d'artiste</em>, he has produced illustrated editions of Kleist, Robin Hood ballads and Faust, and three monumental etching atlases — <em>Wasteland</em>, <em>Metropolis</em> and <em>Vulcanus</em> — acquired by the National Libraries of France, Austria and Luxembourg.
@@ -81,7 +85,7 @@
     </p>
 
     <div style="display: flex; gap: 32px; flex-wrap: wrap; margin-top: 56px;">
-      <a href="works.html" class="page-nav-link">
+      <a href="paintings.html" class="page-nav-link">
         View Works
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
@@ -91,7 +95,7 @@
       </a>
     </div>
   </div>
-</div>
+</main>
 
 <footer>
   <div class="footer-left">

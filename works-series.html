@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Featured Series — Maxim Kantor</title>
-  <meta name="description" content="Featured bodies of work by Maxim Kantor: Wasteland, Metropolis, Vulcanus and Puppets.">
-  <link rel="stylesheet" href="style.css?v=1774031394">
+  <meta name="description" content="Featured bodies of work by Maxim Kantor: Wasteland, Metropolis, Vulcanus and the Robin Hood puppet theatre.">
+  <link rel="stylesheet" href="style.css?v=20261210b">
   <style>
     .series-page {
       max-width: 1320px;
@@ -29,7 +29,43 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2rem;
     }
-    #puppets { scroll-margin-top: 6rem; }
+    #puppets {
+      scroll-margin-top: 6rem;
+      grid-column: 1 / -1;
+      min-width: 0;
+      padding-top: 2rem;
+      border-top: 1px solid var(--accent);
+    }
+    #puppets h2 { font: 400 clamp(2rem,4vw,3.8rem)/1.08 var(--serif); }
+    #puppets .series-meta { color: var(--red); }
+    .puppet-cast {
+      display: grid;
+      grid-template-columns: repeat(5,minmax(0,1fr));
+      gap: 1rem;
+      margin: 1.6rem 0 1rem;
+    }
+    .puppet-cast a {
+      display: grid;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      background: #100f0e;
+    }
+    .puppet-cast img { width: 100%; height: 100%; min-height: 0; object-fit: contain; display: block; }
+    .puppet-cast figcaption { margin-top: .55rem; font: 500 1.14rem/1.2 var(--serif); }
+    .puppet-credit { color: #c4bfb9; font: .8rem/1.5 var(--sans); }
+    .puppet-credit a, .puppet-story a { text-decoration: underline; text-underline-offset: .2em; }
+    .puppet-story {
+      margin: 1.7rem 0;
+      max-width: 66ch;
+      font: 400 clamp(1.13rem,2vw,1.42rem)/1.55 var(--serif);
+    }
+    .puppet-story p + p { margin-top: .8rem; }
+    @media (max-width: 780px) {
+      .puppet-cast { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .puppet-cast figure:first-child { grid-column: 1 / -1; }
+      .puppet-cast figure:first-child a { aspect-ratio: auto; height: min(52svh, 460px); }
+      .puppet-cast figcaption { font-size: 1rem; }
+    }
     .series-card {
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
@@ -112,7 +148,8 @@
 
 <nav>
   <a href="index.html" class="nav-brand">Maxim Kantor</a>
-  <button class="nav-toggle" aria-label="Menu" onclick="toggleNav()">
+  <a class="nav-biography" href="biography.html">Biography</a>
+  <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Menu" onclick="toggleNav()">
     <span></span><span></span><span></span>
   </button>
       <ul class="nav-links" id="nav-links">
@@ -136,14 +173,8 @@
       </ul>
     </li>
     <li><a href="exhibitions.html">Exhibitions</a></li>
-    <li class="nav-item-has-dropdown">
-      <a href="biography.html" class="nav-link-dropdown">About <span class="nav-arrow">&#9660;</span></a>
-      <ul class="nav-dropdown">
-        <li><a href="biography.html">Biography</a></li>
-        <li><a href="writings.html">Writings</a></li>
-        <li><a href="atelier.html">Atelier</a></li>
-      </ul>
-    </li>
+    <li><a href="writings.html">Writings</a></li>
+    <li><a href="atelier.html">Atelier</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
 
@@ -216,19 +247,51 @@
       <div class="series-image"><img src="images/atlas-vulcanus-1-self-portrait-between-lenin-and-putin.jpg" alt="Vulcanus Atlas"></div>
     </article>
 
-    <article class="series-card" id="puppets">
-      <div class="series-copy">
-        <div>
-          <p class="series-meta">Puppet theatre, 2014</p>
-          <h2>Puppets</h2>
-          <p><em>Robin Hood and Spiritual Buckles</em> is a puppet satire written, designed and built by Maxim Kantor for a private theatre in Berlin.</p>
-        </div>
-        <div class="series-links">
-          <a class="series-link" href="publications.html#works-puppets">Theatre record</a>
-          <a class="series-link" href="livres-artiste.html">Related Robin Hood material</a>
-        </div>
+    <article id="puppets" aria-labelledby="puppet-title">
+      <p class="series-meta">Puppet theatre · Berlin · 2014</p>
+      <h2 id="puppet-title">Robin Hood and Spiritual Buckles</h2>
+      <div class="puppet-cast">
+        <figure>
+          <a href="images/robin-hood-2014-robin-hood.jpg" aria-label="View Robin Hood at full size">
+            <img src="images/robin-hood-2014-robin-hood.jpg" alt="Robin Hood in a green cloak" width="2416" height="2952" loading="lazy">
+          </a>
+          <figcaption>Robin Hood</figcaption>
+        </figure>
+        <figure>
+          <a href="images/robin-hood-2014-dragon.jpg" aria-label="View The Dragon at full size">
+            <img src="images/robin-hood-2014-dragon.jpg" alt="The dragon with a long snout, pointed ears and a red collar" width="1220" height="1112" loading="lazy">
+          </a>
+          <figcaption>The Dragon</figcaption>
+        </figure>
+        <figure>
+          <a href="images/robin-hood-2014-princess.jpg" aria-label="View Princess Parmesan at full size">
+            <img src="images/robin-hood-2014-princess.jpg" alt="The princess with blue wool hair and a yellow dress" width="1210" height="1612" loading="lazy">
+          </a>
+          <figcaption>Princess Parmesan</figcaption>
+        </figure>
+        <figure>
+          <a href="images/robin-hood-2014-baron.jpg" aria-label="View Baron von Barrel at full size">
+            <img src="images/robin-hood-2014-baron.jpg" alt="The baron in a dark jacket with a bow tie and rosette" width="2102" height="2264" loading="lazy">
+          </a>
+          <figcaption>Baron von Barrel</figcaption>
+        </figure>
+        <figure>
+          <a href="images/robin-hood-2014-chronicler.jpg" aria-label="View The Chronicler at full size">
+            <img src="images/robin-hood-2014-chronicler.jpg" alt="The long-nosed chronicler in profile wearing a striped shirt" width="2304" height="1728" loading="lazy">
+          </a>
+          <figcaption>The Chronicler</figcaption>
+        </figure>
       </div>
-      <div class="series-image"><img src="images/livres-2014-robinhood-cover-1.jpg" alt="Cover of Robin Hood and Spiritual Buckles"></div>
+      <p class="puppet-credit">Puppets by Maxim Kantor. Photographs from the artist’s personal archive, published with the play in <em>GORDON</em> in 2014.</p>
+      <div class="puppet-story">
+        <p>Maxim Kantor wrote this satire and made the puppets for a private performance in Berlin. A baron and his chronicler try to persuade the people to obey a dragon. Robin Hood arrives to rescue the princess, and the crowd promptly changes sides.</p>
+        <p>Kantor made the puppets while working on a Russian translation of the Robin Hood ballads. His illustrated edition, <a href="livres-artiste.html#robin-hood"><em>The Ballads of Robin Hood</em></a>, brings the same hero to the printed page.</p>
+      </div>
+      <div class="series-links">
+        <a class="series-link" href="https://www.russian-albion.com/ru/kantor/robin-gud-i-duhovnye-skrepy" lang="en">Read the play in Russian</a>
+        <a class="series-link" href="https://www.svoboda.org/a/26774773.html">Interview in Russian</a>
+        <a class="series-link" href="publications.html#works-puppets">Theatre works</a>
+      </div>
     </article>
   </section>
 </main>
